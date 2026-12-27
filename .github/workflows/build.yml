@@ -9,6 +9,6 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: unzip -o AppLock.zip && gradle -p AppLock assembleDebug
+      - run: unzip -o AppLock*.zip && gradle -p AppLock assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: AppLock-apk, path: AppLock/app/build/outputs/apk/debug/*.apk }
